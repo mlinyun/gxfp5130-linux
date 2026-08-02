@@ -112,8 +112,12 @@ Install development dependencies first. On Debian/Ubuntu/Zorin-like systems:
 
 ```bash
 sudo apt install build-essential dkms linux-headers-$(uname -r) \
-  git rsync patch cmake pkg-config libmbedtls-dev python3 python3-setuptools \
-  cargo rustc libpam-fprintd
+  git rsync patch pkg-config libmbedtls-dev python3 python3-setuptools \
+  libpam-fprintd
+
+sudo apt install cmake
+sudo apt install libssl-dev
+sudo apt install rustc-1.91 cargo-1.91
 ```
 
 Fetch pinned upstreams and apply the local `gxfpmoc` patch:
