@@ -46,6 +46,7 @@ install -m 0755 "$moc_src/build/gxfp_psk_tool" /usr/local/bin/gxfp_psk_tool
 install -m 0644 "$open_fprintd_src/dbus_service/net.reactivated.Fprint.conf" /etc/dbus-1/system.d/net.reactivated.Fprint.conf
 install -m 0644 "$open_fprintd_src/dbus_service/net.reactivated.Fprint.service" /usr/share/dbus-1/system-services/net.reactivated.Fprint.service
 install -m 0644 "$open_fprintd_src/debian/open-fprintd.service" /etc/systemd/system/open-fprintd.service
+sed -i 's|ExecStart=/usr/lib/open-fprintd/|ExecStart=/usr/local/lib/open-fprintd/|' /etc/systemd/system/open-fprintd.service
 install -m 0644 "$root/dbus/io.github.uunicorn.Fprint.conf" /etc/dbus-1/system.d/io.github.uunicorn.Fprint.conf
 
 cargo build --release --manifest-path "$root/openfprintd-backend/Cargo.toml" --bins
